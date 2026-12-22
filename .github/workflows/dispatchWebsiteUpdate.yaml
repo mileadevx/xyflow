@@ -8,7 +8,7 @@ on:
 jobs:
   dispatch_website_update:
     if: ${{ contains(github.event.release.tag_name, 'svelte') || contains(github.event.release.tag_name, 'react') }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       # Github Actions is not able to escape JSON strings with certain characters in them
       # which release bodies have plenty of. This step uses jq to extract the body and tag_name
